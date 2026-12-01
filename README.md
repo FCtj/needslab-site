@@ -1,21 +1,18 @@
-# 니즈랩(NeedsLab) 회사 소개 사이트
+# needslab.co.kr — 배포 전용 저장소
 
-한 파일(`index.html`)짜리 정적 사이트 — 한국어/English, 밝게/어둡게, 휴대폰 화면.
-저장소 `FCtj/needslab-site` → GitHub Pages → **https://needslab.co.kr** (가비아에서 산 도메인, 2026-11-29).
-앱 저장소 빌드도 `https://fctj.github.io/chang-korean/needslab/` 에 미리보기로 올림 (`scripts/make-standalone.mjs`).
+**https://needslab.co.kr** = 니즈랩(NeedsLab) 회사 소개 + Chang 앱 4개 (2026-12-01 통합)
 
-## 도메인 연결 (needslab.co.kr · 가비아)
-1. **가비아** → My가비아 → 도메인 → `needslab.co.kr` **관리** → **DNS 설정**(DNS 레코드 수정)
-   - 원래 있던 기본 레코드(주차 페이지용 `@` A · `www` CNAME)는 지움
-   - **A** 4개 · 호스트 `@` · 값 `185.199.108.153` · `185.199.109.153` · `185.199.110.153` · `185.199.111.153`
-   - **CNAME** 1개 · 호스트 `www` · 값 `fctj.github.io.` (끝의 점 포함 — 가비아 칸에 따라 점 없이도 됨)
-   - (선택) **AAAA** 4개 · 호스트 `@` · `2606:50c0:8000::153` · `2606:50c0:8001::153` · `2606:50c0:8002::153` · `2606:50c0:8003::153`
-2. GitHub `FCtj/needslab-site` → **Settings → Pages → Custom domain** 에 `needslab.co.kr` → Save (저장소 `CNAME` 파일도 같은 값)
-3. DNS 가 퍼지면(보통 10분~몇 시간) 그 화면의 DNS 확인이 초록색 → 인증서가 만들어지면 **Enforce HTTPS** 켜기
-4. (권장) GitHub 계정 **Settings → Pages → Add a domain** 으로 `needslab.co.kr` 소유 확인 — 가비아에 TXT 레코드 하나 (`_github-pages-challenge-FCtj` 호스트) 추가. 남이 이 도메인을 자기 Pages 에 붙이는 걸 막음
+| 주소 | 내용 |
+|---|---|
+| `/` | 회사 소개 |
+| `/ko/` | Chang Korean — 라오스 · 태국 · 베트남 · 몽골 · 레바논 사람이 배우는 한국어 |
+| `/ja/` · `/en/` · `/lo/` | Chang Japanese · English · Lao — 한국인이 배우는 일본어 · 영어 · 라오스어 |
+| `/privacy.html` · `/delete-data.html` | 개인정보처리방침 · 데이터 삭제 안내 |
 
-## 고칠 곳
-- 문의 메일: `index.html` 아래 스크립트의 `CONTACT_EMAIL`
-- 앱 링크: 앱은 계속 `fctj.github.io/chang-korean/` (로그인 설정·학습 기록이 그 주소에 묶여 있음)
-- 공유 미리보기 그림 `og.png` (1200×630) — 첫 화면을 찍은 것
-- **주의**: 저장소 이름을 `FCtj.github.io` 로 바꾸고 도메인을 붙이면 앱 주소까지 옮겨져 로그인·학습 기록이 끊김 — 지금처럼 별도 이름 저장소만
+**원본은 앱 저장소 [`FCtj/chang-korean`](https://github.com/FCtj/chang-korean)** — 회사 소개는 그 저장소의 `site/needslab/`.
+이 저장소의 워크플로(`.github/workflows/pages.yml`)가 그 저장소 main 을 받아 `npm run build:single · build:editions · build:needslab` 으로 만들고,
+원어민 소리(`lao-audio` · `ko-audio` 브랜치)를 넣어 GitHub Pages 로 올립니다.
+
+- 언제 배포되나: 이 저장소에 push (앱 저장소의 `node scripts/bump-needslab.mjs` 가 `APP_DEPLOY.txt` 를 올림) · Actions 에서 손으로 · 15분마다 (앱 저장소가 바뀌었을 때만)
+- 예전 주소 `fctj.github.io/chang-korean` 은 앱 저장소의 Pages 가 '다리'로 남아, 그 기기의 학습 기록을 담아 여기로 넘겨 줌 (`scripts/make-bridge.mjs`)
+- 도메인: 가비아 DNS `@` A 4개(185.199.108~111.153) + `www` CNAME fctj.github.io · 이 저장소 Settings → Pages → Custom domain `needslab.co.kr`
