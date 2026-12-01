@@ -1,6 +1,6 @@
 # needslab.co.kr = 니즈랩 회사 소개 + Chang 앱 4개 (/ko 한국어 · /ja 일본어 · /en 영어 · /lo 라오스어) — 니즈랩 통합 (2026-12-01)
 # 원본은 모두 앱 저장소 FCtj/chang-korean (회사 소개 = site/needslab/, 앱 = src/ …) — 이 저장소는 배포만 함
-#   그 저장소를 받아 npm run build:single · build:editions · build:needslab → 원어민 소리(lao-audio · ko-audio 브랜치) → Pages
+#   그 저장소를 받아 npm run build:single · build:editions · build:needslab → 원어민 소리(lao-audio · ko-audio · ja-audio 브랜치) → Pages
 # 언제: 이 저장소에 push(앱 저장소의 scripts/bump-needslab.mjs 가 'APP_DEPLOY.txt' 를 올림) · 손으로 · 15분마다(앱 저장소가 바뀌었을 때만)
 name: Deploy needslab.co.kr (회사 소개 + 앱 4개)
 
@@ -31,7 +31,7 @@ jobs:
       - name: 앱 저장소가 바뀌었는지 (15분마다 실행일 때만 확인)
         id: chk
         run: |
-          key=$(git ls-remote https://github.com/FCtj/chang-korean refs/heads/main refs/heads/lao-audio refs/heads/ko-audio | sha1sum | cut -c1-16)
+          key=$(git ls-remote https://github.com/FCtj/chang-korean refs/heads/main refs/heads/lao-audio refs/heads/ko-audio refs/heads/ja-audio | sha1sum | cut -c1-16)
           echo "key=$key" >> "$GITHUB_OUTPUT"
           live=$(curl -fsS --max-time 20 "https://needslab.co.kr/deploy.txt?t=$(date +%s)" 2>/dev/null | tr -d '[:space:]' || true)
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$live" = "$key" ]; then
@@ -65,11 +65,11 @@ jobs:
           npm run build:editions
           npm run build:needslab
 
-      - name: 원어민 소리 넣기 (라오어 · 한국어)
+      - name: 원어민 소리 넣기 (라오어 · 한국어 · 일본어)
         if: steps.chk.outputs.go == 'yes'
         working-directory: app
         run: |
-          for pair in "lao-audio:dist-needslab/lo/audio-lo" "ko-audio:dist-needslab/ko/audio-ko"; do
+          for pair in "lao-audio:dist-needslab/lo/audio-lo" "ko-audio:dist-needslab/ko/audio-ko" "ja-audio:dist-needslab/ja/audio-ja"; do
             b="${pair%%:*}"; d="${pair#*:}"
             if git ls-remote --exit-code --heads origin "$b" >/dev/null; then
               git fetch -q --depth 1 origin "$b"
